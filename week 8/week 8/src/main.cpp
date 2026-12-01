@@ -1,6 +1,9 @@
 #include <Arduino.h>
+#include "Ultrasonic.h"
 
 const int sensorPin = 7 ;
+
+Ultrasonic ultrasonic(sensorPin);
 
 void setup() {
   Serial.begin(9600);
@@ -8,13 +11,13 @@ void setup() {
 
 void loop() {
   // Read analogue signal from the sensor
-  int sensorValue = analogRead(sensorPin);
-
-  // Convert the reading into centimetres
-  float distance = sensorValue * 520.0 / 1023.0;
+  long RangeInCentimeters;
 
   // Send distance over serial
-  Serial.println(distance);
+  //Serial.print("Distance: ");
+  RangeInCentimeters = ultrasonic.MeasureInCentimeters();
+  Serial.println(RangeInCentimeters);
+  //Serial.println("cm");
 
-  delay(50);
+  delay(60);
 }
