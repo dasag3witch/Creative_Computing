@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../../mini project/web layout"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "wokwi-vscode-micropython-main"
+	}
+}
